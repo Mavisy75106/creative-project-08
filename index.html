@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sci-Fi Typography Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Press+Start+2P&family=Exo+2:wght@100;400;700;900&family=Monoton&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --text-primary: #e8e8f0;
+  --text-secondary: #8888a0;
+  --border: #2a2a3a;
+  --accent: #00d4ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #00d4ff, #7b2fff, #ff2d95);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Input Section */
+.input-section {
+  margin-bottom: 2.5rem;
+}
+
+.input-section label {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.text-input {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,212,255,0.1);
+}
+
+.text-input::placeholder {
+  color: #444460;
+}
+
+/* Movie Grid */
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.movie-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  outline: none;
+}
+
+.movie-btn:hover {
+  background: var(--bg-card);
+  border-color: #444;
+  transform: translateY(-2px);
+}
+
+.movie-btn.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,212,255,0.15);
+}
+
+.movie-btn .movie-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.movie-btn .movie-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.movie-btn.active .movie-name {
+  color: var(--text-primary);
+}
+
+/* Preview Section */
+.preview-section {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-text {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+  position: relative;
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+.preview-text.empty {
+  color: #333350;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Movie-specific styles */
+/* Star Trek */
+.preview-text.style-trek {
+  font-family: 'Orbitron', sans-serif;
+  color: #c0c0d0;
+  text-shadow: 
+    0 0 10px rgba(200,200,220,0.3),
+    0 0 40px rgba(100,100,200,0.15);
+  letter-spacing: 0.25em;
+  font-weight: 700;
+}
+.preview.style-trek::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60,80,160,0.15), transparent 70%);
+  z-index: 0;
+}
+.preview.style-trek::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(100,130,220,0.3), transparent);
+}
+
+/* Blade Runner */
+.preview-text.style-blade {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff8c00;
+  text-shadow: 
+    0 0 10px rgba(255,140,0,0.6),
+    0 0 30px rgba(255,100,0,0.3),
+    0 0 60px rgba(255,50,0,0.15);
+  letter-spacing: 0.3em;
+  font-weight: 900;
+}
+.preview.style-blade::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,80,0,0.05), transparent 30%, rgba(0,0,0,0.4) 100%);
+}
+.preview.style-blade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,140,0,0.03) 2px,
+    rgba(255,140,0,0.03) 4px
+  );
+  animation: scanlines 0.1s linear infinite;
+}
+
+/* Wall-E */
+.preview-text.style-walle {
+  font-family: 'Press Start 2P', cursive;
+  color: #ffcc00;
+  text-shadow: 
+    2px 2px 0 #aa6600,
+    0 0 15px rgba(255,200,0,0.3);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  letter-spacing: 0.05em;
+}
+.preview.style-walle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 70%, rgba(255,180,50,0.08), transparent 60%);
+}
+
+/* The Matrix */
+.preview-text.style-matrix {
+  font-family: 'Share Tech Mono', monospace;
+  color: #00ff41;
+  text-shadow: 
+    0 0 8px rgba(0,255,65,0.8),
+    0 0 20px rgba(0,255,65,0.4),
+    0 0 40px rgba(0,200,50,0.2);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+.preview.style-matrix::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,255,65,0.02) 0px,
+      rgba(0,255,65,0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  animation: matrixScan 8s linear infinite;
+}
+
+/* Interstellar */
+.preview-text.style-interstellar {
+  font-family: 'Exo 2', sans-serif;
+  color: #e8e0d0;
+  text-shadow: 
+    0 0 20px rgba(200,180,140,0.4),
+    0 0 60px rgba(150,130,100,0.15);
+  letter-spacing: 0.5em;
+  font-weight: 100;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  text-transform: uppercase;
+}
+.preview.style-interstellar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(200,180,140,0.08), transparent 60%);
+}
+
+/* Tron */
+.preview-text.style-tron {
+  font-family: 'Orbitron', sans-serif;
+  color: #00f0ff;
+  text-shadow: 
+    0 0 5px rgba(0,240,255,0.9),
+    0 0 15px rgba(0,240,255,0.5),
+    0 0 30px rgba(0,200,255,0.3),
+    0 0 50px rgba(0,150,255,0.15);
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.preview.style-tron::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(90deg, transparent 0%, rgba(0,240,255,0.02) 50%, transparent 100%),
+    repeating-linear-gradient(90deg, rgba(0,240,255,0.02) 0px, rgba(0,240,255,0.02) 1px, transparent 1px, transparent 40px);
+}
+.preview.style-tron::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+/* 2001: A Space Odyssey */
+.preview-text.style-2001 {
+  font-family: 'Monoton', cursive;
+  color: #f0e6d0;
+  text-shadow: 
+    0 0 10px rgba(240,230,208,0.3);
+  letter-spacing: 0.4em;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+}
+.preview.style-2001::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgba(240,230,208,0.15);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(240,230,208,0.08), inset 0 0 30px rgba(240,230,208,0.08);
+}
+.preview.style-2001::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(240,230,208,0.05), transparent 70%);
+}
+
+/* The Expanse */
+.preview-text.style-expanse {
+  font-family: 'Rajdhani', sans-serif;
+  color: #d0c8b8;
+  text-shadow: 0 0 5px rgba(200,190,170,0.2);
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  text-transform: uppercase;
+}
+.preview.style-expanse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(180,160,140,0.05), transparent 40%, rgba(30,20,15,0.3) 100%);
+}
+
+/* Inception */
+.preview-text.style-inception {
+  font-family: 'Audiowide', cursive;
+  color: #c8b8e8;
+  text-shadow: 
+    0 0 10px rgba(160,130,220,0.4),
+    0 0 30px rgba(120,80,200,0.2);
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  transform: perspective(500px) rotateX(8deg);
+  transform-origin: center top;
+}
+.preview.style-inception::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(100,60,180,0.1), transparent 60%);
+}
+.preview.style-inception::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(5,5,15,1), transparent);
+}
+
+/* Animations */
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+@keyframes matrixScan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.preview-text.animate {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 1.5rem 1rem; }
+  .movie-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .movie-btn { padding: 0.75rem 0.5rem; }
+  .movie-btn .movie-icon { font-size: 1.4rem; }
+  .preview-section { padding: 2rem 1rem; min-height: 150px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>Sci-Fi Typography</h1>
+    <p>Typeset in the Future</p>
+  </header>
+
+  <div class="input-section">
+    <label>Type your message</label>
+    <textarea class="text-input" id="textInput" placeholder="Enter text to stylize..."></textarea>
+  </div>
+
+  <div class="section-title">Choose a movie</div>
+  <div class="movie-grid" id="movieGrid"></div>
+
+  <div class="section-title">Preview</div>
+  <div class="preview-section preview style-blade" id="previewBox">
+    <span class="preview-text empty" id="previewText">Enter text above</span>
+  </div>
+
+  <div class="footer">
+    <p>Inspired by <a href="https://typesetinthefuture.com" target="_blank">Typeset in the Future</a> &middot; Trending on Hacker News</p>
+  </div>
+</div>
+
+<script>
+const movies = [
+  { id: 'trek', name: 'Star Trek', icon: '\u26A1', cls: 'style-trek' },
+  { id: 'blade', name: 'Blade Runner', icon: '\uD83C\uDF2B\uFE0F', cls: 'style-blade' },
+  { id: 'walle', name: 'Wall\u00B7E', icon: '\uD83E\uDD16', cls: 'style-walle' },
+  { id: 'matrix', name: 'The Matrix', icon: '\uD83D\uDD31', cls: 'style-matrix' },
+  { id: 'interstellar', name: 'Interstellar', icon: '\u2600\uFE0F', cls: 'style-interstellar' },
+  { id: 'tron', name: 'TRON', icon: '\u26A1', cls: 'style-tron' },
+  { id: '2001', name: '2001: A Space Odyssey', icon: '\u25CF', cls: 'style-2001' },
+  { id: 'expanse', name: 'The Expanse', icon: '\uD83D\uDE80', cls: 'style-expanse' },
+  { id: 'inception', name: 'Inception', icon: '\uD83D\uDD04', cls: 'style-inception' },
+];
+
+const textInput = document.getElementById('textInput');
+const previewBox = document.getElementById('previewBox');
+const previewText = document.getElementById('previewText');
+const movieGrid = document.getElementById('movieGrid');
+
+let currentMovie = 'blade';
+
+// Build movie buttons
+movies.forEach(m => {
+  const btn = document.createElement('button');
+  btn.className = 'movie-btn' + (m.cls === currentMovie ? ' active' : '');
+  btn.innerHTML = `<span class="movie-icon">${m.icon}</span><span class="movie-name">${m.name}</span>`;
+  btn.addEventListener('click', () => selectMovie(m.cls, btn));
+  movieGrid.appendChild(btn);
+});
+
+function selectMovie(cls, btn) {
+  currentMovie = cls;
+  document.querySelectorAll('.movie-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updatePreview();
+}
+
+function updatePreview() {
+  const text = textInput.value;
+  previewBox.className = 'preview-section preview ' + currentMovie;
+  
+  if (text.trim() === '') {
+    previewText.className = 'preview-text empty';
+    previewText.textContent = 'Enter text above';
+    return;
+  }
+  
+  previewText.className = 'preview-text ' + currentMovie + ' animate';
+  previewText.textContent = text;
+  
+  // Re-trigger animation
+  previewText.style.animation = 'none';
+  previewText.offsetHeight;
+  previewText.style.animation = '';
+}
+
+textInput.addEventListener('input', updatePreview);
+
+// Focus input on load
+textInput.focus();
+</script>
+</body>
+</html>
